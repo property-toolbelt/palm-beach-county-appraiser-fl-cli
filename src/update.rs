@@ -5,7 +5,7 @@
 pub use pk_cli_selfupdate::{SelfUpdateArgs, Updater};
 
 /// The GitHub repository releases are pulled from.
-pub const REPO: &str = "piekstra/palm-beach-county-appraiser-fl-cli";
+pub const REPO: &str = "property-toolbelt/palm-beach-county-appraiser-fl-cli";
 
 pub fn updater() -> Updater {
     Updater {

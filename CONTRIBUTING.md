@@ -7,7 +7,7 @@ and polite to the county's servers".
 ## Getting set up
 
 ```sh
-git clone https://github.com/piekstra/palm-beach-county-appraiser-fl-cli
+git clone https://github.com/property-toolbelt/palm-beach-county-appraiser-fl-cli
 cd palm-beach-county-appraiser-fl-cli
 make check                              # fmt + clippy + tests
 ```
