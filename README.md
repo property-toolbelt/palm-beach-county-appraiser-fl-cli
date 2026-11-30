@@ -156,7 +156,7 @@ $ claude mcp add pbca -- pbca mcp
 ```
 
 **Claude Desktop.** Download `pbca-<version>.mcpb` from the
-[latest release](https://github.com/piekstra/palm-beach-county-appraiser-fl-cli/releases/latest)
+[latest release](https://github.com/property-toolbelt/palm-beach-county-appraiser-fl-cli/releases/latest)
 and open it. It asks for nothing and touches no keychain.
 
 Any other MCP client that launches a local server can run `pbca mcp`.
@@ -197,7 +197,7 @@ the new release's `.mcpb` too.
 
 ## Pairs with `lrfl`
 
-The [Loxahatchee River District CLI](https://github.com/piekstra/loxahatchee-river-fl-cli)
+The [Loxahatchee River District CLI](https://github.com/utilities-toolbelt/loxahatchee-river-fl-cli)
 finds utility accounts by address, but the district redacts owner names. Feed
 its service address into `pbca` and you get the owner, mailing address, values,
 exemptions, and sale history:
