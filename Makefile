@@ -37,8 +37,9 @@ smoke: release
 verify: fmt-check lint test smoke
 
 # `cargo install` ad-hoc signs, giving the binary a new code identity on every
-# install. Re-signing with the family's stable pk-cli-codesign identity keeps
-# it on one identity across installs (see cli-common/scripts).
+# install. Re-signing with a stable identity (Apple Development when the
+# keychain has one, else the family's pk-cli-codesign) keeps it on one
+# identity across installs (see cli-common/scripts).
 install: SIGN_TARGET = $${CARGO_INSTALL_ROOT:-$$HOME/.cargo}/bin/pbca
 install:
 	cargo install --path . --locked --force
