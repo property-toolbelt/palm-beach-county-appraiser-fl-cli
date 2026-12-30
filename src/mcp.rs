@@ -238,7 +238,7 @@ fn search_item(p: ParcelSummary, detailed: bool) -> SearchItem {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct ParcelArgs {
-    /// A control number, dashed or bare, or one parcel's street address.
+    /// A control number or one parcel's street address.
     pub parcel: String,
     /// Also read year built and square footage.
     #[serde(default)]
@@ -318,7 +318,7 @@ fn parcel_out(p: Parcel, detailed: bool) -> ParcelOut {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct HistoryArgs {
-    /// A control number, dashed or bare, or one parcel's street address.
+    /// A control number or one parcel's street address.
     pub parcel: String,
     #[serde(flatten)]
     pub list: ListArgs,
@@ -589,18 +589,20 @@ impl<S: Source> Toolset for PbcaTools<S> {
         vec![
             ToolDef::read(
                 SEARCH_TOOL,
-                "Find parcels",
-                "Finds parcels and their control numbers. Matches the start of an address or an \
-                 owner's name. detailed adds assessed_value, property_use and the last sale.",
+                "Find Palm Beach County parcels",
+                "Finds parcels by the start of an address or an owner's name. Use it for a \
+                 control number or what a street or owner holds. detailed adds \
+                 assessed_value, property_use and the last sale; narrow with municipality or a \
+                 longer query.",
             )
             .input::<SearchArgs>()
             .output::<SearchOut>(),
             ToolDef::read(
                 PARCEL_TOOL,
                 "One parcel's record",
-                "One parcel's current record: its owners and values. building adds year built \
-                 and square footage. detailed adds land and improvement values, mailing address, \
-                 subdivision, legal description and coordinates.",
+                "One parcel's current record. Use it for who owns it and what it is worth. \
+                 detailed adds land and improvement values, mailing address, subdivision, legal \
+                 description and coordinates.",
             )
             .input::<ParcelArgs>()
             .output::<ParcelOut>(),
@@ -614,10 +616,11 @@ impl<S: Source> Toolset for PbcaTools<S> {
             .output::<SalesOut>(),
             ToolDef::read(
                 TAXES_TOOL,
-                "A parcel's values and taxes by year",
-                "One parcel's values and total tax by year, about ten years, newest first. Also \
-                 its exemptions. detailed adds land and improvement values, the exemption amount, \
-                 the tax's two parts, and each exemption's applicant and Save Our Homes base year.",
+                "A parcel's taxes by year",
+                "One parcel's values, total tax and exemptions by year, about ten years, newest \
+                 first. Use it for tax history. detailed adds land, improvement \
+                 and exemption amounts, the tax's two parts, and each exemption's applicant and \
+                 Save Our Homes base year.",
             )
             .input::<HistoryArgs>()
             .output::<TaxesOut>(),
