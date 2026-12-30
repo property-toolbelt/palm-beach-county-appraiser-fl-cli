@@ -166,7 +166,7 @@ fn resolve(source: &impl Source, parcel: &str) -> Result<Pcn, ToolError> {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct SearchArgs {
-    /// The start of a street address; with owner, of a name, surname first; or a control number.
+    /// The start of an address; with owner, a name, surname first; or a control number.
     pub query: String,
     /// Match owner names, not addresses.
     #[serde(default)]
@@ -238,9 +238,9 @@ fn search_item(p: ParcelSummary, detailed: bool) -> SearchItem {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct ParcelArgs {
-    /// A control number, dashed or bare, or a street address that singles one out.
+    /// A control number, dashed or bare, or one parcel's street address.
     pub parcel: String,
-    /// Also read year built and square footage, from the county's detail page.
+    /// Also read year built and square footage.
     #[serde(default)]
     pub building: bool,
     /// concise (default) or detailed.
@@ -318,7 +318,7 @@ fn parcel_out(p: Parcel, detailed: bool) -> ParcelOut {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct HistoryArgs {
-    /// A control number, dashed or bare, or a street address that singles one out.
+    /// A control number, dashed or bare, or one parcel's street address.
     pub parcel: String,
     #[serde(flatten)]
     pub list: ListArgs,
@@ -589,40 +589,35 @@ impl<S: Source> Toolset for PbcaTools<S> {
         vec![
             ToolDef::read(
                 SEARCH_TOOL,
-                "Find Palm Beach County parcels",
-                "Finds parcels by the start of an address or an owner's name. Use it for a control \
-                 number, or for what a street or owner holds. Returns total and items of pcn, \
-                 owner, address, municipality and market_value; detailed adds assessed_value, \
-                 property_use and the last sale. Narrow with municipality or a longer query.",
+                "Find parcels",
+                "Finds parcels and their control numbers. Matches the start of an address or an \
+                 owner's name. detailed adds assessed_value, property_use and the last sale.",
             )
             .input::<SearchArgs>()
             .output::<SearchOut>(),
             ToolDef::read(
                 PARCEL_TOOL,
                 "One parcel's record",
-                "One parcel's current record. Use it for who owns a parcel and what it is worth. \
-                 Returns owners, values, homestead, use, acres and last sale; building adds year \
-                 built and square footage; detailed adds land and improvement values, mailing \
-                 address, subdivision, legal description and coordinates.",
+                "One parcel's current record: its owners and values. building adds year built \
+                 and square footage. detailed adds land and improvement values, mailing address, \
+                 subdivision, legal description and coordinates.",
             )
             .input::<ParcelArgs>()
             .output::<ParcelOut>(),
             ToolDef::read(
                 SALES_TOOL,
                 "A parcel's sale history",
-                "Every recorded sale of one parcel, newest first. Use it for what a property sold \
-                 for and when. Returns date, price, buyer and instrument; detailed adds book and \
-                 page.",
+                "Every recorded sale of one parcel, newest first. Use it for what it sold for \
+                 and when. detailed adds book and page.",
             )
             .input::<HistoryArgs>()
             .output::<SalesOut>(),
             ToolDef::read(
                 TAXES_TOOL,
                 "A parcel's values and taxes by year",
-                "One parcel's values and total tax by year, newest first, about ten years, and its \
-                 exemptions. Use it for what a property was taxed and how its value moved. Its detailed form \
-                 adds land and improvement values, the exemption amount, the two parts of the tax, \
-                 and each exemption's applicant and Save Our Homes base year.",
+                "One parcel's values and total tax by year, about ten years, newest first. Also \
+                 its exemptions. detailed adds land and improvement values, the exemption amount, \
+                 the tax's two parts, and each exemption's applicant and Save Our Homes base year.",
             )
             .input::<HistoryArgs>()
             .output::<TaxesOut>(),
